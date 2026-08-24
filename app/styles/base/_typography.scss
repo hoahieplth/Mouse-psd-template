@@ -1,0 +1,22 @@
+@use "../helpers/variables";
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+.text {
+  font-family: variables.$secondary-font;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: variables.$text-color;
+}
+.text--light {
+  font-weight: 300;
+}
+.text--normal {
+  font-style: normal;
+}

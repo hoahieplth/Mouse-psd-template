@@ -1,0 +1,130 @@
+@use "../helpers/variables";
+@use "../helpers/mixins";
+.story {
+  padding: 10rem 0;
+  background-color: white;
+  &-list {
+    margin-top: 5rem;
+    @include mixins.flexbox(stretch, space-between);
+  }
+  &-item {
+    display: flex;
+    flex-direction: column;
+    width: calc(33.33% - 2rem);
+  }
+  &-image {
+    @include mixins.size(100%, 24rem);
+    object-fit: cover;
+  }
+  &-media {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  &-date {
+    content: "";
+    position: absolute;
+    left: -1rem;
+    bottom: 1rem;
+    @include mixins.size(6rem, 7rem);
+    padding: 1.5rem 2rem;
+    @include mixins.flexbox(center, center, column);
+    @include mixins.bg(variables.$third-color);
+    color: white;
+    z-index: 2;
+    &-number {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    &-text {
+      color: white;
+    }
+  }
+
+  &-title {
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  &-desc {
+    flex: 1;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid variables.$border-color;
+    line-height: 1.4;
+  }
+
+  &-meta {
+    @include mixins.flexbox(center);
+    &-item {
+      margin-right: 2rem;
+    }
+    &-icon {
+      margin-right: 0.5rem;
+      color: variables.$third-color;
+    }
+  }
+  @include mixins.maxWidth(1023px) {
+    padding: 5rem 0;
+    &-image {
+      height: 14rem;
+    }
+    &-date {
+      padding: 1rem 1.5rem;
+    }
+    &-title {
+      font-size: 1.2rem;
+    }
+    &-desc {
+      font-size: 1.3rem;
+    }
+    &-desc-text {
+      @include mixins.textClamp(4);
+    }
+  }
+  @include mixins.maxWidth(767px) {
+    padding-bottom: 0;
+    &-list {
+      display: block;
+    }
+    &-image {
+      height: auto;
+    }
+    &-item {
+      width: 100%;
+      margin-bottom: 5rem;
+    }
+    &-date {
+      bottom: 5px;
+      left: -5px;
+    }
+  }
+}
+.map {
+  padding: 6rem 0;
+  background:
+    linear-gradient(to bottom, rgba(white, 0.8), rgba(white, 0.7)),
+    url("../images/img-map-bg.jpg") no-repeat center / cover;
+  &-content {
+    @include mixins.flexbox(center, center, column);
+  }
+  &-heading {
+    position: relative;
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: variables.$primary-color;
+    padding-bottom: 2rem;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    &:after {
+      content: "";
+      @include mixins.size(6.5rem, 4px);
+      @include mixins.bg(variables.$primary-color);
+      @include mixins.absoluteCenter();
+      bottom: 0;
+    }
+  }
+  &-icon {
+    @include mixins.size(10rem);
+  }
+}

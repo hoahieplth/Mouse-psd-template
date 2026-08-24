@@ -1,0 +1,77 @@
+@use "../helpers/variables";
+@use "../helpers/mixins";
+.team {
+  padding: 10rem 0;
+  background-color: #fff;
+  --image-height: 47rem;
+  &-list {
+    @include mixins.flexbox(stretch, space-between);
+  }
+  &-item {
+    width: calc(33.33% - 2rem);
+  }
+  &-info {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    height: calc(100% - var(--image-height));
+    @include mixins.flexbox(center, space-between, column);
+  }
+  &-name {
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+    @include mixins.textClamp;
+  }
+  &-position {
+    font-family: variables.$secondary-font;
+    font-style: italic;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: variables.$text-color;
+  }
+  &-social {
+    @include mixins.flexbox(center, center);
+  }
+  &-social-item:not(:first-child) {
+    border-left: 1px solid variables.$primary-color;
+  }
+  &-social-link {
+    @include mixins.flexbox(center, center);
+    @include mixins.size(6rem);
+    @include mixins.bg(variables.$secondary-color);
+    color: variables.$primary-color;
+    font-size: 2rem;
+    transition: all 0.2s ease;
+    &:hover {
+      color: white;
+      @include mixins.bg(variables.$primary-color);
+    }
+  }
+  &-image {
+    @include mixins.size(100%, var(--image-height));
+    object-fit: cover;
+    border-radius: 7rem;
+  }
+  @include mixins.maxWidth(1023px) {
+    padding: 5rem 0;
+    &-list {
+      @include mixins.touchSlider(55%);
+    }
+  }
+  @include mixins.maxWidth(767px) {
+    --image-height: 40rem;
+
+    &-list {
+      @include mixins.touchSlider(95%);
+    }
+  }
+}
+@include mixins.hoverEffect(".team-main", ".team-content");
+.brand {
+  padding: 8rem 0;
+  @include mixins.bg(variables.$gray-color);
+  @include mixins.maxWidth(767px) {
+    padding: 3rem 0;
+  }
+}

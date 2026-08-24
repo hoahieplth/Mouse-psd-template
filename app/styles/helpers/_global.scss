@@ -1,0 +1,23 @@
+@use "./variables";
+a {
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+body {
+  font-family: variables.$primary-font;
+  line-height: 1;
+  color: variables.$title-color;
+  font-size: 1.4rem;
+}
+input,
+button {
+  outline: none;
+  font-family: variables.$primary-font;
+  line-height: 1;
+}
+button {
+  cursor: pointer;
+}

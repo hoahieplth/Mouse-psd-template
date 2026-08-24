@@ -1,0 +1,72 @@
+@use "../helpers/variables";
+@use "../helpers/mixins";
+.work {
+  padding-top: 10rem;
+  &-list {
+    @include mixins.flexbox;
+    height: 78rem;
+  }
+  &-column {
+    width: 25%;
+  }
+  &-content {
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+  }
+  &-icon {
+    font-style: 3rem;
+    margin-bottom: 1rem;
+  }
+  &-title {
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    @include mixins.textClamp(1);
+  }
+  &-image {
+    @include mixins.size(100%);
+    object-fit: cover;
+  }
+  &-item {
+    height: 50%;
+  }
+  &-item--full {
+    height: 100%;
+  }
+  &-desc {
+    color: white;
+  }
+  @include mixins.maxWidth(1600px) {
+    &-list {
+      height: 60rem;
+    }
+  }
+  @include mixins.maxWidth(1279px) {
+    &-list {
+      flex-wrap: wrap;
+      overflow: hidden;
+      height: auto;
+    }
+    &-column {
+      width: 50%;
+    }
+    &-item {
+      height: 42rem;
+    }
+    &-item--full {
+      height: 84rem;
+    }
+  }
+  @include mixins.maxWidth(767px) {
+    padding-top: 5rem;
+    &-column {
+      width: 100%;
+    }
+    &-item,
+    &-item--full {
+      height: auto;
+    }
+  }
+}
+@include mixins.hoverEffect(".work-item", ".work-content", "false");

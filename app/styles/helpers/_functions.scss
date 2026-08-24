@@ -1,0 +1,5 @@
+@use "sass:map";
+
+@function extend($obj, $ext-obj) {
+  @return map.merge($obj, $ext-obj);
+}

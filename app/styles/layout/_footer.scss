@@ -1,0 +1,157 @@
+@use "../helpers/variables";
+@use "../helpers/mixins";
+.footer {
+  &-top {
+    padding: 7.5rem 0 7rem;
+    @include mixins.flexbox(stretch, space-between);
+  }
+  &-column {
+    width: calc(25% - 25px);
+    &:first-child {
+      width: calc(40% - 25px);
+    }
+    &:nth-child(2) {
+      width: calc(35% - 25px);
+    }
+  }
+
+  &-heading {
+    text-transform: uppercase;
+    font-weight: 500;
+    height: 4rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+    &--logo {
+      text-transform: none;
+      font-size: 4.6rem;
+      font-weight: 600;
+      color: variables.$gray-dark-color;
+    }
+  }
+  &-desc {
+    margin-bottom: 4.5rem;
+    margin-top: 2rem;
+  }
+  &-follower {
+    strong {
+      font-weight: bold;
+      font-size: 1.8rem;
+    }
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid variables.$border-color;
+  }
+  &-social {
+    @include mixins.flexbox(center);
+    margin-bottom: 3.5rem;
+  }
+  &-social-icon {
+    color: variables.$third-color;
+    margin-left: 1.5rem;
+    font-size: 2rem;
+  }
+  &-form {
+    width: 100%;
+    max-width: 38rem;
+    @include mixins.flexbox;
+  }
+  &-form-input {
+    padding: 1.5rem;
+    @include mixins.bg(white);
+    border: 1px solid variables.$border-color;
+    border-right: 0;
+    font-family: variables.$secondary-font;
+    font-size: 1.5rem;
+    font-style: italic;
+    width: 100%;
+    border-radius: 0;
+    line-height: normal;
+  }
+  &-form-button {
+    color: white;
+    text-transform: uppercase;
+    padding: 1.5rem 3.5rem;
+    border: none;
+    @include mixins.bg(variables.$third-color);
+    font-weight: bold;
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    border-radius: 0;
+  }
+  &-blog {
+    @include mixins.flexbox(center);
+    margin-bottom: 3rem;
+    &-image {
+      @include mixins.size(12rem, 8rem);
+      flex-shrink: 0;
+      overflow: hidden;
+      object-fit: cover;
+    }
+    &-info {
+      margin-left: 2rem;
+    }
+    &-title {
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: variables.$title-color;
+      @include mixins.textClamp(2);
+    }
+    &-date {
+      color: variables.$text-color;
+    }
+  }
+
+  &-images {
+    @include mixins.flexbox(stretch, flex-start, row, flex, wrap);
+    margin-left: -2px;
+    margin-bottom: 2rem;
+  }
+  &-image {
+    margin-left: 2px;
+    width: calc(33.33% - 2px);
+    margin-bottom: 2px;
+    padding-bottom: 33.33%;
+    height: 0;
+    position: relative;
+    img {
+      @include mixins.size(100%);
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+  &-bottom {
+    padding: 2.5rem 0;
+    text-align: center;
+    border-top: 1px solid variables.$border-color;
+    span {
+      color: variables.$primary-color;
+    }
+  }
+  &-images-more {
+    color: variables.$title-color;
+  }
+  @include mixins.maxWidth(1023px) {
+    &-top {
+      display: block;
+      padding-bottom: 3rem;
+      padding-top: 4rem;
+    }
+    &-column:not(:nth-child(99)) {
+      width: 100%;
+      margin-bottom: 3rem;
+    }
+    &-column:last-child {
+      margin-bottom: 0;
+    }
+  }
+  @include mixins.maxWidth(479px) {
+    &-form-button {
+      padding: 1.5rem;
+    }
+  }
+}

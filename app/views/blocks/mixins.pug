@@ -1,0 +1,114 @@
+mixin menuLink(title, href="#")
+	li.header-menu-item 
+		a.header-menu-link(href= href)=title 
+
+mixin headerBottomItem(number, title, active=false)
+	.header-bottom-item(class=active ?"is-active":"")
+		span.header-bottom-number=number
+		span.header-bottom-text=title
+mixin blockBox(caption, title, desc)
+	.block-box
+		h3.block-box-caption= caption
+		h2.block-box-heading= title 
+		if desc 
+			p.block-box-desc= desc
+mixin aboutItem(data)
+	.about-item
+		img.about-img(src=data.src, alt=data.alt)
+		.about-content
+			i.about-icon(class=data.icon)
+			span.about-title=data.title
+mixin numberItem(src, count, text, alt="")
+	.number-item 
+		.number-item-image
+			img.number-image__img(src=src alt=alt)
+			.number-item-content 
+				h4.number-item-count= count
+				span.number-item-text= text
+
+mixin serviceItem(src, title, desc, alt="")
+	.service-item
+		img.service-item-icon(src=src, alt=alt)
+		.service-item-info
+			h3.service-item-title= title 
+			p.service-item-desc= desc 
+
+mixin wedoItem(src,title,content, isActive=false)
+	.wedo-item(class=isActive ? "is-active":"")
+		.wedo-item-header
+			img(src=src).wedo-item-icon
+			h3.wedo-item-title= title
+			i.fal.fa-angle-down.wedo-item-arrow
+		.wedo-item-content
+			.wedo-item-text= content
+
+mixin quoteContent(src="../images/quote.png", type = false, desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum quia numquam eaque eum optio, corrupti iusto excepturi neque asperiores libero?", author="Jon Doe")
+	.quote-content 
+		if type == false 
+			.quote-icon
+				img(src=src).quote-icon-image
+		else
+			img(src=src).quote-image
+		.quote-info 
+			p.quote-desc=desc
+			span.quote-author=author
+
+mixin teamSocial(facebook = "#", twitter = "#", pinterest = "#", instagram = "#")
+	ul.team-social 
+		li.team-social-item 
+			a.team-social-link(href=facebook)
+				i.fab.fa-facebook-f
+		li.team-social-item 
+			a.team-social-link(href=twitter)
+				i.fab.fa-twitter
+		li.team-social-item 
+			a.team-social-link(href=pinterest)
+				i.fab.fa-pinterest
+		li.team-social-item 
+			a.team-social-link(href=instagram)
+				i.fab.fa-instagram
+
+mixin teamItem(src, name, position)
+	.team-item
+		.team-main
+			img(src=src).team-image
+			.team-content 
+				if block 
+					block		
+		.team-info
+			h3.team-name=name
+			span.team-position=position
+
+mixin workItem(src = "./images/img-work1.png", icon = "fa fa-home", title="Photographer Super", full="",desc= "Lorem sit amet.") 
+	.work-item(class=full) 
+		img.work-image(src=src)
+		.work-content 
+			i.work-icon(class=icon)
+			h3.work-title= title
+			span.work-desc.text.text--light=desc
+
+mixin clientItem(src,name, position="Graphic Design", desc="Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eos illum! ") 
+	li.client-item 
+		img.client-avatar(src=src, alt="")
+		.client-info 
+			h3.client-name=name
+			span.client-position.text.text--light=position 
+			p.client-desc.text.text-normal=desc
+
+mixin storyItem(src,dateNumber,dateText,title, desc, views, comment)
+	li.story-item
+		.story-media
+			img.story-image(src=src alt="")
+			.story-date 
+				span.story-date-number= dateNumber
+				span.story-date-text.text.text--light= dateText
+		h3.story-title= title
+		.story-desc.text.text--normal
+			p.story-desc-text= desc
+		.story-meta
+			.story-meta-item
+				i.story-meta-icon.fa.fa-eye
+				span.story-meta-number.text=views
+			.story-meta-item
+				i.story-meta-icon.fa.fa-comment-dots
+				span.story-meta-number.text=comment

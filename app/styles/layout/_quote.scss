@@ -1,0 +1,115 @@
+@use "../helpers/variables";
+@use "../helpers/mixins";
+.quote {
+  @include mixins.bg(variables.$gray-color);
+  padding: 6.5rem 0;
+  // &-container {
+  //   // @include mixins.flexbox(center, space-between);
+  // }
+  &-arrow {
+    color: variables.$gray-dark-color;
+    cursor: pointer;
+    font-size: 3rem;
+    padding: 1rem 2rem;
+  }
+  &-content {
+    @include mixins.flexbox(center);
+    padding-left: 5.5rem;
+    padding-right: 5.5rem;
+    outline: none;
+  }
+  &-image {
+    @include mixins.size(22rem);
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 100rem;
+    margin-right: 2.5rem;
+  }
+  &-icon {
+    @include mixins.size(15rem);
+    @include mixins.flexbox(center, center);
+    border: 3px solid variables.$third-color;
+    flex-shrink: 0;
+    margin-right: 6rem;
+    &-image {
+      @include mixins.size(10rem, auto);
+    }
+  }
+  // &-info {
+  //   padding-left: 6rem;
+  // }
+  &-desc {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.6;
+    font-family: variables.$secondary-font;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+    color: variables.$text-color;
+    @include mixins.textClamp(3);
+  }
+  &-author {
+    font-family: variables.$third-font;
+    font-size: 2.4rem;
+    position: relative;
+    padding-left: 7rem;
+    &:before {
+      content: "";
+      @include mixins.absoluteCenter(top);
+      @include mixins.size(6rem, 4px);
+      @include mixins.bg(variables.$primary-color);
+      left: 0;
+    }
+  }
+  // slick slider
+  .slick-initialized .slick-slide {
+    display: flex;
+  }
+  .slick-arrow {
+    background-color: transparent;
+    border: 0;
+    color: variables.$gray-dark-color;
+    cursor: pointer;
+    font-size: 3rem;
+    padding: 1rem 2rem;
+    @include mixins.absoluteCenter("top");
+    z-index: 10;
+  }
+  .slick-prev {
+    left: 0;
+  }
+  .slick-next {
+    right: 0;
+  }
+
+  @include mixins.maxWidth(767px) {
+    &-arrow {
+      display: none;
+    }
+    &-content {
+      padding: 0;
+      flex-direction: column;
+    }
+    &-icon {
+      @include mixins.size(10rem);
+      margin-right: 0;
+      img {
+        max-width: 70%;
+      }
+    }
+    &-info {
+      padding-left: 0;
+      margin-top: 3rem;
+    }
+    &-desc {
+      display: block;
+      font-size: 1.6rem;
+    }
+    &-author {
+      font-size: 2rem;
+    }
+    &-image {
+      @include mixins.size(15rem);
+    }
+  }
+}
